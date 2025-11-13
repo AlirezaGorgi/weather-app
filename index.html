@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Now</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <div class="container py-4">
+      <!-- Header -->
+      <header class="d-flex justify-content-between align-items-center mb-5">
+        <div class="d-flex align-items-center gap-2">
+          <img src="./images/logo.svg" alt="Weather Now Logo" />
+        </div>
+
+        <!-- Units Dropdown -->
+        <div class="dropdown units-dropdown">
+          <button
+            class="btn dropdown-toggle d-flex align-items-center"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="bi bi-gear me-2"></i>
+            Units
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-dark p-1 shadow-lg units-menu">
+            <li
+              <a class="dropdown-item dropdown-switch " href="#">Switch to Imperial</a>
+            </li>
+
+            <li>
+              <h6 class="dropdown-header mt-2  dropdown-title">Temperature</h6>
+            </li>
+            <li><a class="dropdown-item drop-desc" href="#">Celsius (°C)</a></li>
+            <li>
+              <a class="dropdown-item drop-desc" href="#">Fahrenheit (°F)</a>
+            </li>
+
+            <li>
+              <h6 class="dropdown-header mt-2  dropdown-title">Wind Speed</h6>
+            </li>
+            <li><a class="dropdown-item drop-desc" href="#">km/h</a></li>
+            <li><a class="dropdown-item drop-desc" href="#">mph</a></li>
+
+            <li>
+              <h6 class="dropdown-header mt-2  dropdown-title">Precipitation</h6>
+            </li>
+            <li>
+              <a class="dropdown-item drop-desc" href="#">Millimeters (mm)</a>
+            </li>
+            <li><a class="dropdown-item drop-desc" href="#">Inches (in)</a></li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- Search Section -->
+      <section class="search-section text-center mb-5">
+        <h1 class="text-light mb-4 fw-bold">How's the sky looking today?</h1>
+        <div
+          class="input-group justify-content-center"
+          style="max-width: 600px; margin: auto"
+        >
+          <span class="input-group-text  text-light border-0">
+            <i class="bi bi-search"></i>
+          </span>
+          <input
+            type="text"
+            class="  border-0 input-search"
+            placeholder="Search for a place..."
+          />
+          <button class="btn btn-primary px-4 btn-search">Search</button>
+        </div>
+
+        <!-- Search Suggestions (dropdown simulation) -->
+        <ul
+          class="list-group mt-3 shadow-lg d-none"
+          style="max-width: 600px; margin: auto"
+        >
+          <li class="list-group-item bg-darcolor-bg text-light">City Name</li>
+          <li class="list-group-item color-bg text-light">City Name</li>
+          <li class="list-group-item color-bg text-light">City Name</li>
+          <li class="list-group-item color-bg text-light">City Name</li>
+        </ul>
+      </section>
+
+      <!-- Weather Card -->
+       <div class="row ">
+        <div class="col-lg-8">
+
+        
+      <section
+        class="weather-card bg-primary bg-opacity-25 rounded-4 p-4 mb-4 text-light"
+      >
+        <div class="d-flex justify-content-between align-items-center show-temp">
+          <div>
+            <h3 class="fw-semibold">Berlin, Germany</h3>
+            <p class="mb-1">Tuesday, Aug 5, 2025</p>
+          </div>
+          <div class="text-end d-flex">
+            <img class="card-img" src="./images/icon-sunny.webp" alt="">
+            <h1 class="display-3 fw-bold">20°</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weather Details -->
+      <section
+        class="weather-details d-flex flex-wrap gap-3 justify-content-between mb-5"
+      >
+        <div
+          class="detail-box p-3 rounded-3 color-bg text-light flex-fill text-center"
+        >
+          <p class="mb-1">Feels Like</p>
+          <h4>18°</h4>
+        </div>
+        <div
+          class="detail-box p-3 rounded-3 color-bg text-light flex-fill text-center"
+        >
+          <p class="mb-1">Humidity</p>
+          <h4>46%</h4>
+        </div>
+        <div
+          class="detail-box p-3 rounded-3 color-bg text-light flex-fill text-center"
+        >
+          <p class="mb-1">Wind</p>
+          <h4>14 km/h</h4>
+        </div>
+        <div
+          class="detail-box p-3 rounded-3 color-bg text-light flex-fill text-center"
+        >
+          <p class="mb-1">Precipitation</p>
+          <h4>0 mm</h4>
+        </div>
+      </section>
+
+      <!-- Forecast Section -->
+      <section class="forecast-section">
+        <div class="row ">
+          <!-- Daily Forecast -->
+          <div class="col-lg-8">
+            <h5 class="text-light mb-3">Daily forecast</h5>
+            <div class="d-flex gap-3 ">
+              <div class="day-box ">
+                <div class="day-box__status">
+                  <p class="day-box__title">Tue</p>
+                  <img class="day-box__img" src="./images/icon-rain.webp" alt="">
+
+                </div>
+                <div class="day-box-temp">
+                  <p class="mb-0">20°</p>
+                  <p class="mb-0">14°</p>
+
+                </div>
+              </div>
+              <div class="day-box ">
+                <div class="day-box__status">
+                  <p class="day-box__title">Tue</p>
+                  <img class="day-box__img" src="./images/icon-rain.webp" alt="">
+
+                </div>
+                <div class="day-box-temp">
+                  <p class="mb-0">20°</p>
+                  <p class="mb-0">14°</p>
+
+                </div>
+              </div>
+              <div class="day-box ">
+                <div class="day-box__status">
+                  <p class="day-box__title">Tue</p>
+                  <img class="day-box__img" src="./images/icon-rain.webp" alt="">
+
+                </div>
+                <div class="day-box-temp">
+                  <p class="mb-0">20°</p>
+                  <p class="mb-0">14°</p>
+
+                </div>
+              </div>
+              <div class="day-box ">
+                <div class="day-box__status">
+                  <p class="day-box__title">Tue</p>
+                  <img class="day-box__img" src="./images/icon-rain.webp" alt="">
+
+                </div>
+                <div class="day-box-temp">
+                  <p class="mb-0">20°</p>
+                  <p class="mb-0">14°</p>
+
+                </div>
+              </div>
+              <div class="day-box ">
+                <div class="day-box__status">
+                  <p class="day-box__title">Tue</p>
+                  <img class="day-box__img" src="./images/icon-rain.webp" alt="">
+
+                </div>
+                <div class="day-box-temp">
+                  <p class="mb-0">20°</p>
+                  <p class="mb-0">14°</p>
+
+                </div>
+              </div>
+              <div class="day-box ">
+                <div class="day-box__status">
+                  <p class="day-box__title">Tue</p>
+                  <img class="day-box__img" src="./images/icon-rain.webp" alt="">
+
+                </div>
+                <div class="day-box-temp">
+                  <p class="mb-0">20°</p>
+                  <p class="mb-0">14°</p>
+
+                </div>
+              </div>
+              <div class="day-box ">
+                <div class="day-box__status">
+                  <p class="day-box__title">Tue</p>
+                  <img class="day-box__img" src="./images/icon-rain.webp" alt="">
+
+                </div>
+                <div class="day-box-temp">
+                  <p class="mb-0">20°</p>
+                  <p class="mb-0">14°</p>
+
+                </div>
+              </div>
+             
+            </div>
+          </div>
+
+          <!-- Hourly Forecast -->
+          
+        </div>
+      </section>
+      </div>
+      <div class="col-lg-4">
+            <h5 class="text-light mb-3">Hourly forecast</h5>
+            <div class="list-group bg-transparent">
+              <div
+                class="list-group-item color-bg text-light d-flex justify-content-between align-items-center rounded-3 mb-2"
+              >
+                <span>3 PM</span>
+                <div><i class="bi bi-cloud-sun me-2"></i> 18°</div>
+              </div>
+              <div
+                class="list-group-item color-bg text-light d-flex justify-content-between align-items-center rounded-3 mb-2"
+              >
+                <span>4 PM</span>
+                <div><i class="bi bi-brightness-high me-2"></i> 19°</div>
+              </div>
+              <div
+                class="list-group-item color-bg text-light d-flex justify-content-between align-items-center rounded-3 mb-2"
+              >
+                <span>5 PM</span>
+                <div><i class="bi bi-brightness-high me-2"></i> 20°</div>
+              </div>
+              <div
+                class="list-group-item color-bg text-light d-flex justify-content-between align-items-center rounded-3 mb-2"
+              >
+                <span>6 PM</span>
+                <div><i class="bi bi-cloud me-2"></i> 18°</div>
+              </div>
+              <div
+                class="list-group-item color-bg text-light d-flex justify-content-between align-items-center rounded-3"
+              >
+                <span>7 PM</span>
+                <div><i class="bi bi-cloud-rain me-2"></i> 17°</div>
+              </div>
+            </div>
+          </div></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

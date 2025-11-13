@@ -1,0 +1,214 @@
+/* ===============================
+   🌈 COLOR SYSTEM
+   =============================== */
+
+/* Neutral Colors */
+:root {
+  --neutral-900: hsl(243, 96%, 9%);
+  --neutral-800: hsl(243, 27%, 20%);
+  --neutral-700: hsl(243, 23%, 24%);
+  --neutral-600: hsl(243, 23%, 30%);
+  --neutral-300: hsl(240, 6%, 70%);
+  --neutral-200: hsl(250, 6%, 84%);
+  --neutral-0: hsl(0, 0%, 100%);
+
+  /* Accent Colors */
+  --orange-500: hsl(28, 100%, 52%);
+  --blue-500: hsl(233, 67%, 56%);
+  --blue-700: hsl(248, 70%, 36%);
+}
+
+/* ===============================
+   🧱 BASE STYLES
+   =============================== */
+
+body {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--neutral-0);
+  background-color: var(--neutral-900);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  color: var(--neutral-0);
+}
+
+p,
+span {
+  color: var(--neutral-200);
+}
+
+a {
+  color: var(--blue-500);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: var(--orange-500);
+}
+
+/* ===============================
+   🎛️ COMPONENT COLORS
+   =============================== */
+
+/* Header / Navbar */
+header {
+  background-color: var(--neutral-900);
+}
+.units-dropdown {
+  background-color: var(--neutral-800);
+}
+.units-menu {
+  min-width: 205px;
+}
+.color-bg {
+  background-color: var(--neutral-800);
+}
+.btn {
+  color: #fff;
+}
+.text-info {
+  color: #fff;
+}
+.dropdown-switch:hover {
+  border: 1px solid var(--neutral-200);
+  border-radius: 1rem;
+}
+
+.dropdown-title {
+  font-size: 11px;
+}
+.drop-desc {
+  font-size: 14px;
+}
+.input-group-text {
+  background-color: var(--neutral-800);
+}
+.input-search {
+  background-color: var(--neutral-800);
+  color: #fff;
+  width: 25rem;
+}
+.btn-search {
+  padding-left: 2rem;
+}
+/* Cards & Panels */
+.weather-card {
+  background-image: url("../images/bg-today-large.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(13, 110, 253, 0.25);
+  background-blend-mode: overlay;
+  border-radius: 1rem;
+  color: #fff;
+  min-height: 300px;
+
+  display: flex;
+  align-items: center; /* وسط عمودی */
+  justify-content: space-between; /* از چپ شروع بشه */
+  padding: 2rem;
+}
+
+.card-dark {
+  background-color: var(--neutral-800);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.card-secondary {
+  background-color: var(--neutral-700);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.card-img {
+  width: 6rem;
+}
+.show-temp {
+  width: 50rem;
+}
+.forecast-section {
+  flex-wrap: wrap; /* می‌ره خط بعدی اگر جا کم باشه */
+  gap: 1rem;
+}
+.day-box {
+  display: flex;
+  flex: 1 1 120px; /* کوچک و بزرگ می‌شه داخل ستون */
+  max-width: 109px;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--neutral-800);
+  padding: 1rem 0.5rem;
+  border-radius: 20px;
+}
+.day-box__status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.day-box__title {
+  font-size: 20px;
+  font-weight: 500;
+}
+.day-box__img {
+  width: 6rem;
+}
+.day-box-temp {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--blue-500);
+  color: var(--neutral-0);
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: var(--blue-700);
+}
+
+/* Dropdown Menu */
+.dropdown-menu-dark {
+  background-color: var(--neutral-800);
+  border-radius: 1rem;
+  border: none;
+}
+
+.dropdown-item {
+  color: var(--neutral-200);
+}
+
+.dropdown-item.active,
+.dropdown-item:hover {
+  background-color: var(--blue-500);
+  color: var(--neutral-0);
+}
+
+/* ===============================
+   📱 RESPONSIVE DESIGN BASES
+   =============================== */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+}
