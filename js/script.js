@@ -5,6 +5,11 @@ const searchInput = document.querySelector(".input-search");
 const suggestionList = document.querySelector(".search-section .list-group");
 const unitOptions = document.querySelectorAll(".drop-desc");
 const switchBtn = document.querySelector(".dropdown-switch");
+const dayDropdownItems = document.querySelectorAll(
+  "#dayDropdown + .dropdown-menu .dropdown-item"
+);
+const hourlyContainer = document.querySelector(".hourly .list-group");
+let selectedDay = "";
 
 let selectedUnits = {
   temperature: "Celsius (°C)",
@@ -67,14 +72,25 @@ unitOptions.forEach((option) => {
     if (currentWeatherData) renderWeatherData(currentWeatherData);
   });
 });
+// HANDLE DAY SELECTION
+// ------------------------------
 
+dayDropdownItems.forEach((item) => {
+  item.addEventListener("click", () => {
+    dayDropdownItems.forEach((i) => i.classList.remove("active"));
+    item.classList.add("active");
+    selectedDay = item.textContent;
+    const dropdownButton = document.getElementById("dayDropdown");
+    dropdownButton.textContent = selectedDay;
+    updateHourlyForecastByDay(selectedDay);
+  });
+});
 // ------------------------------
 // HANDLE SWITCH METRIC / IMPERIAL
 // ------------------------------
 switchBtn.addEventListener("click", () => {
   if (switchBtn.textContent.includes("Imperial")) {
     switchBtn.textContent = "Switch to Metric";
-    // تبدیل واحدها به Imperial
     if (selectedUnits.temperature === "Celsius (°C)")
       selectedUnits.temperature = "Fahrenheit (°F)";
     if (selectedUnits.wind === "km/h") selectedUnits.wind = "mph";
@@ -82,7 +98,6 @@ switchBtn.addEventListener("click", () => {
       selectedUnits.precipitation = "Inches (in)";
   } else {
     switchBtn.textContent = "Switch to Imperial";
-    // تبدیل واحدها به Metric
     if (selectedUnits.temperature === "Fahrenheit (°F)")
       selectedUnits.temperature = "Celsius (°C)";
     if (selectedUnits.wind === "mph") selectedUnits.wind = "km/h";
@@ -149,6 +164,7 @@ async function fetchWeatherData(city) {
     const data = await res.json();
     currentWeatherData = data;
     renderWeatherData(data);
+    renderInitialHourly();
   } catch (err) {
     console.error(err);
   }
@@ -182,7 +198,6 @@ function updateWeatherCard(data) {
     { weekday: "long", month: "short", day: "numeric" }
   );
 
-  // --- آیکون مستقیم از API ---
   document.querySelector(
     ".card-img"
   ).src = `https://openweathermap.org/img/wn/${mainWeather.icon}@2x.png`;
@@ -260,12 +275,61 @@ function updateDailyForecast(data) {
       `;
     });
 }
+function updateHourlyForecastByDay(dayName) {
+  if (!currentWeatherData) return;
+  const timezone = currentWeatherData.city.timezone;
 
+  const filteredHours = currentWeatherData.list.filter((hour) => {
+    const hourDay = new Date((hour.dt + timezone) * 1000).toLocaleDateString(
+      "en-US",
+      { weekday: "long" }
+    );
+    return hourDay === dayName;
+  });
+
+  hourlyContainer.innerHTML = "";
+
+  filteredHours.forEach((hour) => {
+    const time = new Date((hour.dt + timezone) * 1000).toLocaleTimeString(
+      "en-US",
+      { hour: "numeric", hour12: true }
+    );
+    const temp = convertTemp(hour.main.temp, "temperature");
+    const icon = hour.weather[0].icon;
+
+    hourlyContainer.innerHTML += `
+      <div class="list-group-items d-flex justify-content-between align-items-center text-light">
+        <div class="list-group-left d-flex align-items-center gap-2">
+          <img class="hourly-img" src="https://openweathermap.org/img/wn/${icon}@2x.png" alt="${
+      hour.weather[0].main
+    }" />
+          <span>${time}</span>
+        </div>
+        <div>${temp}${getUnitSymbol("temperature")}</div>
+      </div>
+    `;
+  });
+}
+
+// ------------------------------
+// OPTIONAL: INITIAL LOAD
+// ------------------------------
+function renderInitialHourly() {
+  const firstDay = new Date(
+    (currentWeatherData.list[0].dt + currentWeatherData.city.timezone) * 1000
+  ).toLocaleDateString("en-US", { weekday: "long" });
+  updateHourlyForecastByDay(firstDay);
+
+  dayDropdownItems.forEach((i) => {
+    i.classList.remove("active");
+    if (i.textContent === firstDay) i.classList.add("active");
+  });
+}
 // ------------------------------
 // CONVERSION FUNCTIONS
 // ------------------------------
 function convertTemp(temp, type) {
-  if (!selectedUnits.temperature) return Math.round(temp); // جلوگیری از خطا
+  if (!selectedUnits.temperature) return Math.round(temp);
   if (selectedUnits.temperature.includes("F"))
     return Math.round((temp * 9) / 5 + 32);
   return Math.round(temp);
