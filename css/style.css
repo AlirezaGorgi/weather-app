@@ -210,6 +210,18 @@ header {
   border-radius: 1rem;
   border: none;
 }
+.drop-desc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* متن و checkmark فاصله دارند */
+  position: relative;
+}
+
+.drop-desc img.checkmark {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
 
 .dropdown-item {
   color: var(--neutral-200);
