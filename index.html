@@ -31,8 +31,7 @@
             type="button"
             data-bs-toggle="dropdown"
           >
-            <i class="bi bi-gear me-2"></i>
-            Units
+            <i class="bi bi-gear me-2"></i> Units
           </button>
 
           <ul class="dropdown-menu dropdown-menu-dark p-1 shadow-lg units-menu">
@@ -77,9 +76,9 @@
           class="input-group justify-content-center"
           style="max-width: 600px; margin: auto"
         >
-          <span class="input-group-text text-light border-0">
-            <i class="bi bi-search"></i>
-          </span>
+          <span class="input-group-text text-light border-0"
+            ><i class="bi bi-search"></i
+          ></span>
           <input
             type="text"
             class="border-0 input-search"
@@ -136,21 +135,18 @@
               <p class="mb-1">Feels Like</p>
               <h4>18°</h4>
             </div>
-
             <div
               class="detail-box p-3 rounded-3 color-bg text-light flex-fill text-center"
             >
               <p class="mb-1">Humidity</p>
               <h4>46%</h4>
             </div>
-
             <div
               class="detail-box p-3 rounded-3 color-bg text-light flex-fill text-center"
             >
               <p class="mb-1">Wind</p>
               <h4>14 km/h</h4>
             </div>
-
             <div
               class="detail-box p-3 rounded-3 color-bg text-light flex-fill text-center"
             >
@@ -162,9 +158,8 @@
           <!-- DAILY FORECAST -->
           <section class="forecast-section mb-4">
             <h5 class="text-light mb-3">Daily forecast</h5>
-
             <div class="d-flex gap-3 flex-wrap">
-              <!-- Repeatable Day Box -->
+              <!-- Day Boxes -->
               <div class="day-box">
                 <div class="day-box__status">
                   <p class="day-box__title">Tue</p>
@@ -224,6 +219,7 @@
                   <p class="mb-0">17°</p>
                 </div>
               </div>
+
               <div class="day-box">
                 <div class="day-box__status">
                   <p class="day-box__title">Fri</p>
@@ -238,6 +234,7 @@
                   <p class="mb-0">17°</p>
                 </div>
               </div>
+
               <div class="day-box">
                 <div class="day-box__status">
                   <p class="day-box__title">Fri</p>
@@ -252,6 +249,7 @@
                   <p class="mb-0">17°</p>
                 </div>
               </div>
+
               <div class="day-box">
                 <div class="day-box__status">
                   <p class="day-box__title">Fri</p>
@@ -269,7 +267,6 @@
             </div>
           </section>
         </div>
-        <!-- END col-lg-8 -->
 
         <!-- RIGHT SIDE (Hourly) -->
         <div class="col-lg-4 hourly">
@@ -278,7 +275,7 @@
 
             <div class="dropdown mb-3">
               <button
-                class="btn btn-secondary dropdown-toggle w-100"
+                class="btn dropdown-toggle w-100"
                 type="button"
                 id="dayDropdown"
                 data-bs-toggle="dropdown"
@@ -286,7 +283,10 @@
                 Tuesday
               </button>
 
-              <ul class="dropdown-menu w-100" aria-labelledby="dayDropdown">
+              <ul
+                class="dropdown-menu dropdown-menu-dark w-100"
+                aria-labelledby="dayDropdown"
+              >
                 <li><a class="dropdown-item" href="#">Monday</a></li>
                 <li><a class="dropdown-item active" href="#">Tuesday</a></li>
                 <li><a class="dropdown-item" href="#">Wednesday</a></li>
@@ -321,48 +321,11 @@
               </div>
               <div>18°</div>
             </div>
-            <div class="list-group-items">
-              <div class="list-group-left d-flex align-items-center gap-2">
-                <img class="hourly-img" src="./images/icon-storm.webp" alt="" />
-                <span>3 PM</span>
-              </div>
-              <div>18°</div>
-            </div>
-            <div class="list-group-items">
-              <div class="list-group-left d-flex align-items-center gap-2">
-                <img class="hourly-img" src="./images/icon-storm.webp" alt="" />
-                <span>3 PM</span>
-              </div>
-              <div>18°</div>
-            </div>
-            <div class="list-group-items">
-              <div class="list-group-left d-flex align-items-center gap-2">
-                <img class="hourly-img" src="./images/icon-storm.webp" alt="" />
-                <span>3 PM</span>
-              </div>
-              <div>18°</div>
-            </div>
-            <div class="list-group-items">
-              <div class="list-group-left d-flex align-items-center gap-2">
-                <img class="hourly-img" src="./images/icon-storm.webp" alt="" />
-                <span>3 PM</span>
-              </div>
-              <div>18°</div>
-            </div>
-            <div class="list-group-items">
-              <div class="list-group-left d-flex align-items-center gap-2">
-                <img class="hourly-img" src="./images/icon-storm.webp" alt="" />
-                <span>3 PM</span>
-              </div>
-              <div>18°</div>
-            </div>
+            <!-- Repeat as needed -->
           </div>
         </div>
-        <!-- END col-lg-4 -->
       </div>
-      <!-- END row -->
     </div>
-    <!-- END container -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>

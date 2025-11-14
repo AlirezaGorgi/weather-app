@@ -214,10 +214,12 @@ header {
 .dropdown-item {
   color: var(--neutral-200);
 }
-
+.dropdown-toggle {
+  background-color: var(--neutral-600);
+}
 .dropdown-item.active,
 .dropdown-item:hover {
-  background-color: var(--blue-500);
+  background-color: var(--neutral-600);
   color: var(--neutral-0);
 }
 .hourly {
