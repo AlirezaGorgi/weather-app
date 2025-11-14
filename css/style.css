@@ -67,6 +67,9 @@ a:hover {
 header {
   background-color: var(--neutral-900);
 }
+.bg-body {
+  background-color: var(--neutral-800);
+}
 .units-dropdown {
   background-color: var(--neutral-800);
 }
@@ -143,12 +146,26 @@ header {
   flex-wrap: wrap; /* می‌ره خط بعدی اگر جا کم باشه */
   gap: 1rem;
 }
+.list-group-items {
+  margin-bottom: 1rem;
+  border: 1px solid #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--neutral-600);
+  border-radius: 15px;
+  padding: 1rem;
+  /* color-bg text-light  */
+}
+
 .day-box {
   display: flex;
-  flex: 1 1 120px; /* کوچک و بزرگ می‌شه داخل ستون */
-  max-width: 109px;
   flex-direction: column;
   justify-content: center;
+
+  flex: 1; /* هر 7 تا عرض برابر بگیرن */
+  min-width: 0; /* مجبور می‌کنه باکس‌ها بشینن کنار هم */
+
   background-color: var(--neutral-800);
   padding: 1rem 0.5rem;
   border-radius: 20px;
@@ -202,6 +219,19 @@ header {
 .dropdown-item:hover {
   background-color: var(--blue-500);
   color: var(--neutral-0);
+}
+.hourly {
+  padding: 1rem 1rem 0 1rem;
+  background-color: var(--neutral-800);
+  border-radius: 20px;
+}
+.hourly-img {
+  width: 2rem;
+}
+.forecast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 /* ===============================
