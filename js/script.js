@@ -5,9 +5,11 @@ const searchInput = document.querySelector(".input-search");
 const suggestionList = document.querySelector(".search-section .list-group");
 const unitOptions = document.querySelectorAll(".drop-desc");
 const switchBtn = document.querySelector(".dropdown-switch");
+const searchBtn = document.querySelector(".btn-search");
 const dayDropdownItems = document.querySelectorAll(
   "#dayDropdown + .dropdown-menu .dropdown-item"
 );
+
 const hourlyContainer = document.querySelector(".hourly .list-group");
 let selectedDay = "";
 
@@ -144,7 +146,6 @@ searchInput.addEventListener("input", async (e) => {
       item.addEventListener("click", () => {
         searchInput.value = item.dataset.city;
         suggestionList.classList.add("d-none");
-        fetchWeatherData(item.dataset.city.split(",")[0]);
       });
     });
   } catch (err) {
@@ -152,6 +153,13 @@ searchInput.addEventListener("input", async (e) => {
   }
 });
 
+searchBtn.addEventListener("click", () => {
+  const city = searchInput.value.trim();
+  if (city) {
+    fetchWeatherData(city.split(",")[0]);
+    searchInput.value = "";
+  }
+});
 // ------------------------------
 // FETCH WEATHER DATA
 // ------------------------------
@@ -165,6 +173,7 @@ async function fetchWeatherData(city) {
     currentWeatherData = data;
     renderWeatherData(data);
     renderInitialHourly();
+    searchInput.value = "";
   } catch (err) {
     console.error(err);
   }
